@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatV2 - Vanilla Realtime Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://www.youtube.com/iframe_api" defer></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <h1>ChatV2</h1>
+        <section>
+          <h2>Identity</h2>
+          <input id="usernameInput" maxlength="24" placeholder="Username" />
+          <select id="colorPicker">
+            <option value="#ff6b6b">Red</option>
+            <option value="#4dabf7">Blue</option>
+            <option value="#51cf66">Green</option>
+            <option value="#ffd43b">Yellow</option>
+            <option value="#b197fc">Purple</option>
+            <option value="#ffa94d">Orange</option>
+          </select>
+          <input id="statusInput" maxlength="60" placeholder="Custom status" />
+          <button id="saveIdentityBtn">Save profile</button>
+        </section>
+
+        <section>
+          <h2>Rooms</h2>
+          <div class="room-controls">
+            <input id="roomInput" placeholder="new-room" maxlength="24" />
+            <button id="addRoomBtn">＋</button>
+          </div>
+          <ul id="roomList"></ul>
+        </section>
+
+        <section>
+          <h2>DMs</h2>
+          <div class="room-controls">
+            <input id="dmInput" placeholder="username" maxlength="24" />
+            <button id="openDmBtn">➕</button>
+          </div>
+          <ul id="dmList"></ul>
+        </section>
+
+        <section>
+          <h2>Preferences</h2>
+          <button id="themeToggleBtn">🌙/☀️ Theme</button>
+          <label><input id="soundToggle" type="checkbox" checked /> Sound</label>
+          <div class="presence">
+            <span id="onlineCount">0 online</span>
+            <span id="typingStatus"></span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="chat-panel">
+        <header>
+          <strong id="activeConversationLabel">#general</strong>
+          <div class="header-actions">
+            <button id="searchBtn">🔎</button>
+            <button id="pinsBtn">📌 Pins</button>
+            <button id="eventsBtn">📅 Events</button>
+            <button id="clearBtn">🗑️ Clear</button>
+            <button id="resetBtn">🔄 Reset</button>
+          </div>
+        </header>
+
+        <div id="announcement" class="announcement hidden"></div>
+        <div id="messageList" class="message-list"></div>
+
+        <div id="replyPreview" class="reply-preview hidden"></div>
+
+        <form id="composer" class="composer">
+          <button type="button" id="emojiBtn" title="focus input">😊</button>
+          <input id="messageInput" placeholder="Message #general" autocomplete="off" />
+          <input id="fileInput" type="file" hidden />
+          <button type="button" id="uploadBtn">📎</button>
+          <button type="button" id="recordBtn">🎤</button>
+          <button type="button" id="stopRecordBtn" class="hidden">⏹️</button>
+          <span id="recordingTimer" class="hidden">00:00</span>
+          <button type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <dialog id="searchDialog">
+      <form method="dialog" class="dialog-form">
+        <h3>Search</h3>
+        <input id="searchInput" placeholder="text, user, file" />
+        <div id="searchResults"></div>
+        <menu>
+          <button value="cancel">Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="pinsDialog">
+      <form method="dialog" class="dialog-form">
+        <h3>Pinned messages</h3>
+        <div id="pinsList"></div>
+        <menu>
+          <button value="cancel">Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="eventsDialog">
+      <form method="dialog" class="dialog-form">
+        <h3>Events</h3>
+        <input id="eventText" placeholder="Event title" />
+        <input id="eventWhen" type="datetime-local" />
+        <button type="button" id="saveEventBtn">Save event</button>
+        <div id="eventsList"></div>
+        <menu>
+          <button value="cancel">Close</button>
+        </menu>
+      </form>
+    </dialog>
+  </body>
+</html>
